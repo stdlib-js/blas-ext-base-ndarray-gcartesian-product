@@ -1,5 +1,35 @@
-"use strict";var d=function(e,r){return function(){try{return r||e((r={exports:{}}).exports,r),r.exports}catch(t){throw (r=0, t)}};};var q=d(function(l,o){
-var v=require('@stdlib/ndarray-base-numel-dimension/dist'),c=require('@stdlib/ndarray-base-strides/dist'),n=require('@stdlib/ndarray-base-stride/dist'),u=require('@stdlib/ndarray-base-offset/dist'),s=require('@stdlib/ndarray-base-data-buffer/dist'),g=require('@stdlib/blas-ext-base-gcartesian-product/dist').ndarray;function f(e){var r,t,i,a;return i=e[0],a=e[1],r=e[2],t=c(r,!1),g(v(i,0),v(a,0),s(i),n(i,0),u(i),s(a),n(a,0),u(a),s(r),t[0],t[1],u(r)),r}o.exports=f
-});var m=q();module.exports=m;
 /** @license Apache-2.0 */
-//# sourceMappingURL=index.js.map
+
+'use strict';
+
+/**
+* Compute the Cartesian product for two one-dimensional ndarrays.
+*
+* @module @stdlib/blas-ext-base-ndarray-gcartesian-product
+*
+* @example
+* var vector = require( '@stdlib/ndarray-vector-ctor' );
+* var zeros = require( '@stdlib/ndarray-zeros' );
+* var gcartesianProduct = require( '@stdlib/blas-ext-base-ndarray-gcartesian-product' );
+*
+* var x = vector( [ 1.0, 2.0 ], 'generic' );
+* var y = vector( [ 3.0, 4.0 ], 'generic' );
+* var out = zeros( [ 4, 2 ], {
+*     'dtype': 'generic'
+* });
+*
+* var v = gcartesianProduct( [ x, y, out ] );
+* // returns <ndarray>[ [ 1.0, 3.0 ], [ 1.0, 4.0 ], [ 2.0, 3.0 ], [ 2.0, 4.0 ] ]
+*
+* var bool = ( v === out );
+* // returns true
+*/
+
+// MODULES //
+
+var main = require( './main.js' );
+
+
+// EXPORTS //
+
+module.exports = main;
